@@ -110,15 +110,12 @@ body.pink .main-content.timer-visible .timer-clock-wrap{background:var(--soft)}
 .navigation-names-toggle{display:flex;align-items:center;gap:8px;flex:none;width:100%;margin:0 0 14px;padding:9px 12px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.06);color:var(--sidebar-text);font-size:11px;text-align:left}
 .navigation-names-toggle:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);transform:none}
 .navigation-names-toggle svg{width:17px;height:17px;flex:none}
-.navigation-toggle-indicator{margin-left:auto;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3}
-.navigation-names-toggle[aria-pressed="true"] .navigation-toggle-indicator{opacity:1;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
 .navigation-names-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 body.pink .navigation-names-toggle{color:#562039;border-color:rgba(86,32,57,.24)}
 #page-dashboard>.metrics{margin-top:28px}
 .personal-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .personal-welcome p{margin:0;line-height:1.8}
 .personal-welcome button{flex:none}
-@media(max-width:950px){.sidebar .nav-item{grid-template-columns:20px;justify-content:center;padding-inline:5px}.sidebar .nav-item .nav-label{display:none}.navigation-names-toggle{justify-content:center;padding:9px 5px}.navigation-toggle-label,.navigation-toggle-indicator{display:none}}
 @media(max-width:600px){.personal-welcome{align-items:flex-start;flex-direction:column}#page-dashboard>.metrics{margin-top:22px}}
 
 /* The original wordmark for day/night; GR identity is exclusive to pink. */
@@ -132,14 +129,13 @@ body:not(.pink) .brand-sub{margin:13px 0 25px}
 body,body *{font-family:"Revision Latin",SimSun,"宋体",serif!important}
 .sidebar .navigation-names-toggle{display:grid;place-items:center;align-self:flex-start;flex:none;width:34px;height:34px;margin:12px 0 0 8px;padding:0;border-radius:10px}
 .navigation-names-toggle svg{width:19px;height:19px}
-.navigation-names-toggle[data-enabled="true"]{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px currentColor}
+.navigation-names-toggle[aria-pressed="true"]{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px currentColor}
 .brand-tagline{margin:-12px 0 22px;color:var(--sidebar-text);font-size:10px;line-height:1.7}
 .brand-tagline[hidden]{display:none}
 body.pink .brand-tagline{color:#562039}
 body.pink .brand span{letter-spacing:.5px}
 .navigation-enable-row{display:flex;align-items:center;gap:8px}
 .navigation-enable-row input{width:auto}
-#navigation-dialog .dialog-actions{flex-wrap:wrap}
 @media(max-width:950px){.brand-tagline{display:none}.sidebar .navigation-names-toggle{align-self:center;margin-left:0}}
 
 </style>
@@ -162,7 +158,7 @@ body.pink .brand span{letter-spacing:.5px}
         <button type="button" class="nav-item" data-page="goals"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V3M5 4h14l-3 4 3 4H5"/></svg><span class="nav-label">反乌托邦</span></button>
         <button type="button" class="nav-item" data-page="settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg><span class="nav-label">秉心烛</span></button>
       </nav>
-      <button type="button" id="navigation-names-toggle" class="icon-button navigation-names-toggle" aria-label="自定义导航名称" aria-haspopup="dialog" aria-controls="navigation-dialog" aria-expanded="false" title="自定义导航名称"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button>
+      <button type="button" id="navigation-names-toggle" class="icon-button navigation-names-toggle" aria-label="切换到当前主题名称" aria-pressed="false" title="切换到当前主题名称"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h12m0 0-3-3m3 3-3 3M20 17H8m0 0 3 3m-3-3 3-3"/></svg></button>
       <section class="sidebar-goals" aria-label="学习目标列表"><div class="sidebar-goals-head"><span>我的目标</span><button type="button" class="sidebar-goal-add" data-action="add-goal" title="添加目标">＋</button></div><div id="sidebar-goal-list"></div></section>
       <div class="sidebar-footer">本地模式 · 浏览器本地保存</div>
     </aside>
@@ -212,14 +208,7 @@ body.pink .brand span{letter-spacing:.5px}
     </div>
     <p class="theme-save-hint">点击即应用，自动记住你的选择。</p>
   </dialog>
-  <dialog id="navigation-dialog" aria-labelledby="navigation-dialog-title"><form method="dialog" id="navigation-form">
-    <div class="dialog-head"><h2 id="navigation-dialog-title">自定义导航名称</h2><button type="button" class="icon-button" id="navigation-close" aria-label="关闭自定义导航名称">×</button></div>
-    <p class="muted">按主题分别保存名称，留空使用该主题初始名称。关闭自定义后，已保存的名称仍会保留。</p>
-    <label class="navigation-enable-row"><input id="navigation-enabled" type="checkbox">启用自定义导航名称</label>
-    <label>编辑主题<select id="navigation-theme"><option value="light">白天</option><option value="dark">黑夜</option><option value="pink">粉色吹风机</option></select></label>
-    <div id="navigation-fields" class="form-grid"></div>
-    <div class="dialog-actions"><button type="button" id="navigation-defaults">使用主题初始名称</button><button type="button" id="navigation-cancel">取消</button><button class="primary" type="submit">保存名称</button></div>
-  </form></dialog>
+
   <div id="toast" role="status"></div>
   <script>
 const SUBJECT_SEED=[];
@@ -272,9 +261,7 @@ const THEMES={
 };
 function currentThemeKey(){return Object.hasOwn(THEMES,state.theme)?state.theme:'light'}
 function navigationName(page,theme=currentThemeKey()){
-  const defaults=THEMES[theme].navigation;
-  const override=state.customNavigationNames===true?state.navigationNamesByTheme?.[theme]?.[page]:null;
-  return typeof override==='string'&&override.trim()?override.trim():defaults[page];
+  return state.customNavigationNames===true?THEMES[theme].navigation[page]:NAVIGATION_PAGES[page];
 }
 function navigationReference(page,context){
   if(state.customNavigationNames===true)return navigationName(page);
@@ -284,6 +271,7 @@ function navigationReference(page,context){
 }
 function welcomeGuide(){return `添加课程，在${navigationReference('trace','guide')}设定复习次数，再创建任务安排到日历。目标名称和日期可在${navigationReference('goals','guide')}中修改。`}
 function applyNavigationNames(){
+  const usingThemeNames=state.customNavigationNames===true;
   $$('.nav-item').forEach(item=>{
     const page=item.dataset.page;
     if(!Object.hasOwn(NAVIGATION_PAGES,page))return;
@@ -293,34 +281,19 @@ function applyNavigationNames(){
     item.setAttribute('aria-label',label);
   });
   const button=$('#navigation-names-toggle');
-  button.dataset.enabled=String(state.customNavigationNames===true);
-  button.title=state.customNavigationNames===true?'自定义导航名称 · 已启用':'自定义导航名称';
+  button.dataset.enabled=String(usingThemeNames);
+  button.setAttribute('aria-pressed',String(usingThemeNames));
+  button.title=usingThemeNames?'切换到默认功能名称':'切换到当前主题名称';
   button.setAttribute('aria-label',button.title);
   const guide=$('#welcome-guide');
   if(guide)guide.textContent=welcomeGuide();
 }
-function openNavigationNames(){
-  const theme=currentThemeKey();
-  $('#navigation-theme').value=theme;
-  $('#navigation-enabled').checked=state.customNavigationNames===true;
-  fillNavigationFields(theme);
-  $('#navigation-dialog').showModal();
-  $('#navigation-names-toggle').setAttribute('aria-expanded','true');
-}
-function fillNavigationFields(theme){
-  $('#navigation-fields').innerHTML=Object.entries(NAVIGATION_PAGES).map(([page,label])=>`<label>${label}<input data-navigation-field="${page}" maxlength="30" placeholder="${esc(THEMES[theme].navigation[page])}" value="${esc(state.navigationNamesByTheme?.[theme]?.[page]||'')}"></label>`).join('');
-}
-function saveNavigationNames(){
-  const theme=$('#navigation-theme').value,enabled=$('#navigation-enabled').checked;
-  const previousEnabled=state.customNavigationNames,previousNames=state.navigationNamesByTheme;
-  const names={};
-  $$('[data-navigation-field]').forEach(input=>{const value=input.value.trim();if(value)names[input.dataset.navigationField]=value});
-  state.customNavigationNames=enabled;
-  state.navigationNamesByTheme={...previousNames,[theme]:names};
-  try{save()}catch(error){state.customNavigationNames=previousEnabled;state.navigationNamesByTheme=previousNames;toast('名称设置保存失败，请重试');return}
+function toggleNavigationNames(){
+  const previous=state.customNavigationNames===true;
+  state.customNavigationNames=!previous;
+  try{save()}catch(error){state.customNavigationNames=previous;applyNavigationNames();toast('名称切换保存失败，请重试');return}
   applyNavigationNames();
-  $('#navigation-dialog').close();
-  toast(enabled?'自定义导航名称已保存':'已恢复当前主题的初始导航名称');
+  toast(state.customNavigationNames?'已切换到当前主题名称':'已恢复默认功能名称');
 }
 function render(){applyNavigationNames();const page=$('.nav-item.active')?.dataset.page||'dashboard';['dashboard','tasks','stats','calendar','review','trace','goals','settings'].forEach(p=>$(`#page-${p}`).classList.toggle('active',p===page));({dashboard:renderDashboard,tasks:renderTasks,stats:renderStats,calendar:renderCalendar,review:renderReview,trace:renderTrace,goals:renderGoals,settings:renderSettings}[page])();renderSidebarGoals();updateTimerPanel();}
 function applyTheme(){
@@ -369,12 +342,7 @@ function archiveGoal(goalId){const goal=state.goals.find(g=>g.id===goalId);if(!g
 function selectGoal(goalId){const goal=state.goals.find(g=>g.id===goalId);if(!goal||goal.archived)return;state.activeGoalId=goalId;state.selected=goalId===TERM_GOAL&&!PERSONAL_WORKSPACE?START:key(new Date());state.courseView=null;save();$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page==='dashboard'));render();toast(`当前目标：${goal.title}`)}
 function checkReminders(){const r=state.reminders||{};if(!r.enabled)return;const now=new Date(),today=key(now),pending=goalTasks().filter(t=>!t.done&&t.date<=today);if(!pending.length)return;const minute=now.getHours()*60+now.getMinutes(),fixed=(r.fixed||'09:00').split(':').map(Number),fixedMinute=fixed[0]*60+fixed[1];let due=false,kind='';if(r.fixedEnabled!==false&&minute>=fixedMinute&&r.lastFixed!==today){due=true;kind='fixed';}const last=r.lastInterval||0;if(r.interval&&Date.now()-last>=r.interval*60000){due=true;kind='interval';}if(!due)return;r.lastInterval=Date.now();if(kind==='fixed')r.lastFixed=today;save();const message=`还有 ${pending.length} 项未完成任务。下一项：${pending[0].title}`;if('Notification' in window&&Notification.permission==='granted')new Notification('复习提醒',{body:message});toast(message)}
 document.addEventListener('click',e=>{const nav=e.target.closest('.nav-item');if(nav){$$('.nav-item').forEach(x=>x.classList.remove('active'));nav.classList.add('active');state.courseView=null;render();return}const goalSwitch=e.target.closest('[data-goal-switch]');if(goalSwitch){clearTimeout(window.goalSwitchTimer);if(e.detail<2)window.goalSwitchTimer=setTimeout(()=>selectGoal(goalSwitch.dataset.goalSwitch),550);return}action(e);const day=e.target.closest('[data-day]');if(day){state.selected=day.dataset.day;render()}});
-$('#navigation-names-toggle').addEventListener('click',openNavigationNames);
-$('#navigation-form').addEventListener('submit',e=>{e.preventDefault();saveNavigationNames()});
-$('#navigation-theme').addEventListener('change',e=>fillNavigationFields(e.target.value));
-$('#navigation-defaults').addEventListener('click',()=>{$$('[data-navigation-field]').forEach(input=>input.value='')});
-['navigation-close','navigation-cancel'].forEach(id=>$('#'+id).addEventListener('click',()=>$('#navigation-dialog').close()));
-$('#navigation-dialog').addEventListener('close',()=>$('#navigation-names-toggle').setAttribute('aria-expanded','false'));
+$('#navigation-names-toggle').addEventListener('click',toggleNavigationNames);
 $('#theme-toggle').addEventListener('click',()=>{applyTheme();$('#theme-dialog').showModal();$('#theme-toggle').setAttribute('aria-expanded','true')});
 $('#theme-dialog-close').addEventListener('click',()=>$('#theme-dialog').close());
 $('#theme-dialog').addEventListener('close',()=>$('#theme-toggle').setAttribute('aria-expanded','false'));
